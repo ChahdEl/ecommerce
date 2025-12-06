@@ -8,16 +8,16 @@ import com.bookstore.repository.UserPaymentRepository;
 import com.bookstore.service.UserPaymentService;
 
 @Service
-public class UserPaymentServiceImpl implements UserPaymentService{
+public class UserPaymentServiceImpl implements UserPaymentService {
 
 	@Autowired
 	private UserPaymentRepository userPaymentRepository;
-		
+
 	public UserPayment findById(Long id) {
-		return userPaymentRepository.findOne(id);
+		return userPaymentRepository.findById(id).orElse(null);
 	}
-	
+
 	public void removeById(Long id) {
-		userPaymentRepository.delete(id);
+		userPaymentRepository.deleteById(id);
 	}
-} 
+}

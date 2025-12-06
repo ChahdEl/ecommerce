@@ -10,24 +10,24 @@ import com.adminportal.repository.BookRepository;
 import com.adminportal.service.BookService;
 
 @Service
-public class BookServiceImpl implements BookService{
-	
+public class BookServiceImpl implements BookService {
+
 	@Autowired
 	private BookRepository bookRepository;
-	
+
 	public Book save(Book book) {
 		return bookRepository.save(book);
 	}
-	
+
 	public List<Book> findAll() {
 		return (List<Book>) bookRepository.findAll();
 	}
-	
+
 	public Book findOne(Long id) {
-		return bookRepository.findOne(id);
+		return bookRepository.findById(id).orElse(null);
 	}
-	
+
 	public void removeOne(Long id) {
-		bookRepository.delete(id);
+		bookRepository.deleteById(id);
 	}
 }

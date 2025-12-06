@@ -19,14 +19,14 @@ import com.bookstore.service.CartItemService;
 import com.bookstore.service.OrderService;
 
 @Service
-public class OrderServiceImpl implements OrderService{
-	
+public class OrderServiceImpl implements OrderService {
+
 	@Autowired
 	private OrderRepository orderRepository;
-	
+
 	@Autowired
 	private CartItemService cartItemService;
-	
+
 	public synchronized Order createOrder(ShoppingCart shoppingCart,
 			ShippingAddress shippingAddress,
 			BillingAddress billingAddress,
@@ -39,15 +39,15 @@ public class OrderServiceImpl implements OrderService{
 		order.setPayment(payment);
 		order.setShippingAddress(shippingAddress);
 		order.setShippingMethod(shippingMethod);
-		
+
 		List<CartItem> cartItemList = cartItemService.findByShoppingCart(shoppingCart);
-		
-		for(CartItem cartItem : cartItemList) {
+
+		for (CartItem cartItem : cartItemList) {
 			Book book = cartItem.getBook();
 			cartItem.setOrder(order);
 			book.setInStockNumber(book.getInStockNumber() - cartItem.getQty());
 		}
-		
+
 		order.setCartItemList(cartItemList);
 		order.setOrderDate(Calendar.getInstance().getTime());
 		order.setOrderTotal(shoppingCart.getGrandTotal());
@@ -56,12 +56,12 @@ public class OrderServiceImpl implements OrderService{
 		payment.setOrder(order);
 		order.setUser(user);
 		order = orderRepository.save(order);
-		
+
 		return order;
 	}
-	
+
 	public Order findOne(Long id) {
-		return orderRepository.findOne(id);
+		return orderRepository.findById(id).orElse(null);
 	}
 
 }
